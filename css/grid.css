@@ -119,7 +119,7 @@ text-transform: uppercase;
 
 .site-header .navbar-nav {
 align-items: center;
-gap: 34px;
+gap: 8px;
 }
 
 .site-header .nav-link {
@@ -254,6 +254,10 @@ grid-template-columns: 1fr;
 
 .site-header .navbar {
     min-height: 68px;
+}
+
+.site-header .navbar-nav {
+    gap: 8px;
 }
 
 .site-header .navbar-brand {
