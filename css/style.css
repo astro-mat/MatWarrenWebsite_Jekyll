@@ -239,6 +239,15 @@ font-size: 0.95rem;
     margin-top: 0.2rem;
 }
 
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.timeline-table td {
+    word-break: break-word;
+}
+
 
 /* Youtube embed */
 .youtube-embed {

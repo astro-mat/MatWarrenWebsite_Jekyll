@@ -10,72 +10,74 @@ permalink: /timeline/
 
     <hr>
 
-    <table class="timeline-table">
+    <div class="table-wrapper"></div>
+        <table class="timeline-table">
 
-        <thead>
+            <thead>
+                <tr>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Event</th>
+                    <th>Venue</th>
+                    <th>Activity</th>
+                    <th>Collaborators</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% assign items = site.projects | concat: site.activities | sort: "date" | reverse %}
+
+            {% for item in items %}
+
             <tr>
-                <th>Start</th>
-                <th>End</th>
-                <th>Event</th>
-                <th>Venue</th>
-                <th>Activity</th>
-                <th>Collaborators</th>
-            </tr>
-        </thead>
 
-        <tbody>
-            {% assign items = site.projects | concat: site.activities | sort: "date" | reverse %}
+                <td>
+                    {{ item.date | date: "%d.%m.%Y" }}
+                </td>
 
-        {% for item in items %}
+                <td>
+                    {% if item.end_date %}
+                        {{ item.end_date | date: "%d.%m.%Y" }}
+                    {% endif %}
+                </td>
 
-        <tr>
+                <td>
 
-            <td>
-                {{ item.date | date: "%d.%m.%Y" }}
-            </td>
-
-            <td>
-                {% if item.end_date %}
-                    {{ item.end_date | date: "%d.%m.%Y" }}
-                {% endif %}
-            </td>
-
-            <td>
-
-                {% if item.url %}
-                    <a href="{{ item.url }}">
+                    {% if item.url %}
+                        <a href="{{ item.url }}">
+                            {{ item.title }}
+                        </a>
+                    {% else %}
                         {{ item.title }}
-                    </a>
-                {% else %}
-                    {{ item.title }}
-                {% endif %}
+                    {% endif %}
 
-                {% if item.subtitle %}
-                    <div class="timeline-subtitle">
-                        {{ item.subtitle }}
-                    </div>
-                {% endif %}
+                    {% if item.subtitle %}
+                        <div class="timeline-subtitle">
+                            {{ item.subtitle }}
+                        </div>
+                    {% endif %}
 
-            </td>
+                </td>
 
-            <td>
-                {{ item.venue }}
-            </td>
+                <td>
+                    {{ item.venue }}
+                </td>
 
-            <td>
-                {{ item.activity_type }}
-            </td>
+                <td>
+                    {{ item.activity_type }}
+                </td>
 
-            <td>
-                {{ item.collaborators }}
-            </td>
+                <td>
+                    {{ item.collaborators }}
+                </td>
 
-        </tr>
+            </tr>
 
-        {% endfor %}
+            {% endfor %}
 
-        </tbody>
+            </tbody>
 
-    </table>
+        </table>
+    </div>
 
 </main>
